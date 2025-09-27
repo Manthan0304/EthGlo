@@ -79,7 +79,7 @@ class SwapViewModel(application: Application) : AndroidViewModel(application) {
         // Add API key interceptor for 1inch
         val apiKeyInterceptor = Interceptor { chain ->
             val request = chain.request().newBuilder()
-                .addHeader("Authorization", "Bearer 3T7z7yeDMd35XLNZhUrBxBx0qBXm490T") // Your 1inch API key
+                .addHeader("Authorization", "Bearer ") // Your 1inch API key
                 .addHeader("Accept", "application/json")
                 .addHeader("Content-Type", "application/json")
                 .addHeader("User-Agent", "SwapDApp/1.0")
@@ -106,8 +106,8 @@ class SwapViewModel(application: Application) : AndroidViewModel(application) {
         // Initialize Hedera service (replace with your actual values)
         hederaService = HederaService(
             hederaRpcUrl = "https://testnet.mirrornode.hedera.com/api/v1/",
-            contractAddress = "0xEe58d185f59e01034527d95FDd85236fa245Ea9f", // Replace with your deployed contract address
-            privateKey = "80f0f86f7214a7d1549b288d56e8327b38f959211f30409ae5415e21bab4ecf1" // Replace with your actual private key (64 characters hex)
+            contractAddress = "", // Replace with your deployed contract address
+            privateKey = "" // Replace with your actual private key (64 characters hex)
         )
         
         // Initialize MetaMask SDK with same configuration as EthereumViewModel
