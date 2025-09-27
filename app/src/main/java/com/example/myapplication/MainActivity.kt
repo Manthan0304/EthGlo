@@ -24,12 +24,51 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MyApplicationTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    MetaMaskScreen(
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+                MainApp()
             }
+        }
+    }
+}
+
+@Composable
+fun MainApp() {
+    var currentScreen by remember { mutableStateOf("wallet") }
+    
+    Scaffold(
+        modifier = Modifier.fillMaxSize(),
+        bottomBar = {
+            NavigationBar {
+                NavigationBarItem(
+                    selected = currentScreen == "wallet",
+                    onClick = { currentScreen = "wallet" },
+                    icon = { Text("Wallet") },
+                    label = { Text("Wallet") }
+                )
+                NavigationBarItem(
+                    selected = currentScreen == "swap",
+                    onClick = { currentScreen = "swap" },
+                    icon = { Text("Swap") },
+                    label = { Text("Swap") }
+                )
+                NavigationBarItem(
+                    selected = currentScreen == "history",
+                    onClick = { currentScreen = "history" },
+                    icon = { Text("History") },
+                    label = { Text("History") }
+                )
+            }
+        }
+    ) { innerPadding ->
+        when (currentScreen) {
+            "wallet" -> MetaMaskScreen(
+                modifier = Modifier.padding(innerPadding)
+            )
+            "swap" -> SwapScreen(
+                modifier = Modifier.padding(innerPadding)
+            )
+            "history" -> HistoryScreen(
+                modifier = Modifier.padding(innerPadding)
+            )
         }
     }
 }

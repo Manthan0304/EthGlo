@@ -52,6 +52,19 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.5")
     implementation("com.github.web3auth:web3auth-android-sdk:9.1.2")
     implementation("io.metamask.androidsdk:metamask-android-sdk:0.6.6")
+    
+    // Retrofit for API calls
+    implementation("com.squareup.retrofit2:retrofit:2.9.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+    implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
+
+    implementation("androidx.compose.material:material-icons-extended")
+
+    // Web3j for Hedera integration
+    implementation("org.web3j:core:4.9.8")
+    
+    // JSON handling
+    implementation("com.google.code.gson:gson:2.10.1")
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
