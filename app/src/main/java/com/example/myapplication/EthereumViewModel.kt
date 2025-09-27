@@ -13,7 +13,7 @@ import kotlinx.coroutines.launch
 class EthereumViewModel(application: Application) : AndroidViewModel(application) {
     
     private val dappMetadata = DappMetadata("My DApp", "https://mydapp.com")
-    private val infuraAPIKey = "145afdb90010463e9692c3e9ab82df56"
+    private val infuraAPIKey = ""
     
     // Initialize Ethereum SDK with proper parameters
     private val ethereum = Ethereum(
