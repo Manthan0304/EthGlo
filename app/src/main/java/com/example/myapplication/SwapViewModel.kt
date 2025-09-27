@@ -115,7 +115,7 @@ class SwapViewModel(application: Application) : AndroidViewModel(application) {
         ethereum = Ethereum(
             getApplication(),
             dappMetadata,
-            SDKOptions(infuraAPIKey = "145afdb90010463e9692c3e9ab82df56", readonlyRPCMap = null)
+            SDKOptions(infuraAPIKey = "", readonlyRPCMap = null)
         )
         
         // Set default tokens
